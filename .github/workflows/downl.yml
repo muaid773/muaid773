@@ -1,0 +1,22 @@
+name: Download Android Build Tools
+
+on:
+workflow_dispatch:
+
+jobs:
+download:
+runs-on: windows-latest
+
+steps:
+  - name: Download Build Tools
+    shell: pwsh
+    run: |
+      $url = "https://dl.google.com/android/repository/build-tools_r36.1_windows.zip"
+      Invoke-WebRequest -Uri $url -OutFile "build-tools.zip"
+
+  - name: Upload Build Tools
+    uses: actions/upload-artifact@v4
+    with:
+      name: android-build-tools-36.1.0
+      path: build-tools.zip
+      retention-days: 7
